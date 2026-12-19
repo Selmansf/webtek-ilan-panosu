@@ -60,5 +60,29 @@ async function baslat() {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
   }
 }
+function suz() {
+  if (ilanlar.length === 0) return;
 
+  const aranan = $("#arama").value.trim().toLocaleLowerCase("tr");
+  const seciliAlan = $("#suzgec-alan").value;
+  const seciliTur = $("#suzgec-tur").value;
+
+  const sonuc = ilanlar.filter((ilan) => {
+    const alanUygun = !seciliAlan || ilan.alan === seciliAlan;
+    const turUygun = !seciliTur || ilan.tur === seciliTur;
+    const metinUygun =
+      !aranan ||
+      [ilan.pozisyon, ilan.firma, ilan.sehir, ilan.aciklama].some((metin) =>
+        metin.toLocaleLowerCase("tr").includes(aranan)
+      );
+
+    return alanUygun && turUygun && metinUygun;
+  });
+
+  ciz(sonuc);
+}
+
+$("#arama").addEventListener("input", suz);
+$("#suzgec-alan").addEventListener("change", suz);
+$("#suzgec-tur").addEventListener("change", suz);
 baslat();
