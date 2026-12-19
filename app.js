@@ -7,6 +7,28 @@ const $ = (secici) => document.querySelector(secici);
 const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", sistem: "Sistem" };
 
 let ilanlar = [];
+const DEPO_ANAHTARI = "basvuracaklarim";
+
+function listeyiOku() {
+  try {
+    const ham = localStorage.getItem(DEPO_ANAHTARI);
+    if (!ham) return [];
+    const veri = JSON.parse(ham);
+    return Array.isArray(veri) ? veri.map(Number).filter(Number.isFinite) : [];
+  } catch {
+    return [];
+  }
+}
+
+function listeyiKaydet(liste) {
+  localStorage.setItem(DEPO_ANAHTARI, JSON.stringify(liste));
+}
+
+let basvuracaklarim = listeyiOku();
+
+function sayaciGuncelle() {
+  $("#liste-sayisi").textContent = `Başvuracaklarım: ${basvuracaklarim.length}`;
+}
 
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
@@ -33,7 +55,14 @@ function kart(ilan) {
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
 
-  li.append(baslik, firma, bilgi, aciklama);
+  const secili = basvuracaklarim.includes(ilan.id);
+  const buton = document.createElement("button");
+  buton.type = "button";
+  buton.className = secili ? "basvur secili" : "basvur";
+  buton.setAttribute("aria-pressed", String(secili));
+  buton.textContent = secili ? "Listemden çıkar" : "Listeme ekle";
+
+  li.append(baslik, firma, bilgi, aciklama, buton);
   return li;
 }
 
@@ -85,4 +114,27 @@ function suz() {
 $("#arama").addEventListener("input", suz);
 $("#suzgec-alan").addEventListener("change", suz);
 $("#suzgec-tur").addEventListener("change", suz);
+$("#ilanlar").addEventListener("click", (olay) => {
+  const buton = olay.target.closest(".basvur");
+  if (!buton) return;
+
+  const id = Number(buton.closest("li").dataset.id);
+  const ekli = basvuracaklarim.includes(id);
+
+  if (ekli) {
+    basvuracaklarim = basvuracaklarim.filter((kayitId) => kayitId !== id);
+  } else {
+    basvuracaklarim = [...basvuracaklarim, id];
+  }
+
+  listeyiKaydet(basvuracaklarim);
+  sayaciGuncelle();
+
+  const yeniDurum = !ekli;
+  buton.classList.toggle("secili", yeniDurum);
+  buton.setAttribute("aria-pressed", String(yeniDurum));
+  buton.textContent = yeniDurum ? "Listemden çıkar" : "Listeme ekle";
+});
+
+sayaciGuncelle();
 baslat();

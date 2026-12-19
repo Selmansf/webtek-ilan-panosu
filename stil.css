@@ -199,3 +199,36 @@ footer {
   font: inherit;
   background-color: #fff;
 }
+#liste-sayisi {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ana);
+  background-color: var(--yuzey);
+  border: 1px solid var(--sinir);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+
+.basvur {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--ana);
+  border-radius: 6px;
+  background-color: transparent;
+  color: var(--ana);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.basvur:hover {
+  background-color: var(--yuzey);
+}
+
+.basvur.secili {
+  background-color: var(--ana);
+  color: #fff;
+}
