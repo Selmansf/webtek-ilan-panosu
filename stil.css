@@ -1,0 +1,152 @@
+:root {
+  --ton: 32;
+  --ana: hsl(var(--ton) 60% 35%);
+  --ana-koyu: hsl(var(--ton) 65% 26%);
+  --ana-acik: hsl(var(--ton) 75% 95%);
+  --arka-plan: hsl(var(--ton) 25% 97%);
+  --yuzey: #ffffff;
+  --metin: #1f2937;
+  --metin-ikincil: #4b5563;
+  --sinir: hsl(var(--ton) 20% 84%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--metin);
+  background-color: var(--arka-plan);
+}
+
+header {
+  background-color: var(--ana);
+  color: #ffffff;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+}
+
+nav a:hover {
+  background-color: var(--ana-koyu);
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+h2 {
+  color: var(--ana);
+  margin-top: 0;
+  border-bottom: 2px solid var(--ana-acik);
+  padding-bottom: 0.5rem;
+}
+
+a {
+  color: var(--ana);
+}
+
+form#basvuru {
+  background-color: var(--yuzey);
+  border: 1px solid var(--sinir);
+  border-radius: 10px;
+  padding: 1.5rem;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+form#basvuru div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+form#basvuru div:has(input[type="checkbox"]) {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+select {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--sinir);
+  border-radius: 6px;
+  font: inherit;
+  background-color: #ffffff;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--ana);
+  outline-offset: 1px;
+}
+
+button {
+  background-color: var(--ana);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.7rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+button:hover {
+  background-color: var(--ana-koyu);
+}
+
+#basvuru-ileti,
+#durum {
+  font-weight: 600;
+  color: var(--ana-koyu);
+}
+
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--metin-ikincil);
+  border-top: 1px solid var(--sinir);
+  margin-top: 2rem;
+}
