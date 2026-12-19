@@ -86,7 +86,7 @@ function suz() {
   if (ilanlar.length === 0) return;
 
   const aranan = $("#arama").value.trim().toLocaleLowerCase("tr");
-  const seciliAlan = $("#suzgec-alan").value;
+  const seciliAlan = $("#alan").value;
   const seciliTur = $("#suzgec-tur").value;
 
   const sonuc = ilanlar.filter((ilan) => {
@@ -94,7 +94,7 @@ function suz() {
     const turUygun = !seciliTur || ilan.tur === seciliTur;
     const metinUygun =
       !aranan ||
-      [ilan.pozisyon, ilan.firma, ilan.sehir, ilan.aciklama].some((metin) =>
+      [ilan.pozisyon, ilan.firma].some((metin) =>
         metin.toLocaleLowerCase("tr").includes(aranan)
       );
 
@@ -105,7 +105,7 @@ function suz() {
 }
 
 $("#arama").addEventListener("input", suz);
-$("#suzgec-alan").addEventListener("change", suz);
+$("#alan").addEventListener("change", suz);
 $("#suzgec-tur").addEventListener("change", suz);
 $("#ilanlar").addEventListener("click", (olay) => {
   const buton = olay.target.closest(".basvur");

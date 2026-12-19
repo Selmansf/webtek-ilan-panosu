@@ -225,10 +225,14 @@ footer {
 }
 
 .basvur:hover {
-  background-color: var(--yuzey);
+  background-color: var(--ana-acik);
 }
 
 .basvur.secili {
   background-color: var(--ana);
   color: #fff;
+}
+
+.basvur.secili:hover {
+  background-color: var(--ana-koyu);
 }

@@ -6,7 +6,9 @@
   <title>Staj ve İş İlanı Panosu</title>
   <link rel="stylesheet" href="stil.css">
   <script src="form.js" defer></script>
-  <script type="module" src="app.js"></script></head>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
     <header>
     <h1>Staj ve İş İlanı Panosu</h1>
     <nav>
@@ -21,13 +23,13 @@
       <div class="suzgec" role="search" aria-label="İlan süzgeci">
   <div>
     <label for="arama">Ara</label>
-    <input id="arama" type="search" placeholder="Pozisyon, firma veya şehir…">
+    <input id="arama" type="search" placeholder="Pozisyon veya firma ara...">
   </div>
 
   <div>
-    <label for="suzgec-alan">Alan</label>
-    <select id="suzgec-alan">
-      <option value="">Tümü</option>
+    <label for="alan">Alan</label>
+    <select id="alan">
+      <option value="">Tüm alanlar</option>
       <option value="on-yuz">Ön yüz</option>
       <option value="arka-uc">Arka uç</option>
       <option value="veri">Veri</option>
