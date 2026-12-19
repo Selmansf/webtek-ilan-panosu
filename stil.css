@@ -150,3 +150,21 @@ footer {
   border-top: 1px solid var(--sinir);
   margin-top: 2rem;
 }
+#ilanlar {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+#ilanlar li {
+  background-color: var(--yuzey);
+  border: 1px solid var(--sinir);
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
